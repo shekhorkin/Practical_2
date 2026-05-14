@@ -1,0 +1,110 @@
+<html lang="ru">
+    <head>
+        <meta charset="utf-8">
+        <title> Трансформация и анимация</title>
+        <link rel="stylesheet" href="CSS/style.css">
+        <script src="http://d3js.org/d3.v7.min.js"> </script>
+        <script src="JavaScript/main.js"></script>
+        <script src="JavaScript/image.js"></script>
+        <script src="JavaScript/path.js"></script>
+    </head>
+    <body>   
+        <form id="setting">
+            <div style="display: inline-block;">
+                <div id="anim-pick1">
+                    <strong>Координаты рисунка</strong><br>
+
+                    <label for="cx">x:</label>
+                    <input type="number" id="cx" value="300" min="0" max="600">
+
+                    <span class="anim-only">
+                        <span>до</span>
+                        <label for="cx_finish" hidden>x до</label>
+                        <input type="number" id="cx_finish" value="550" min="0" max="600">
+                    </span>
+                    <br>
+
+                    <label for="cy">y:</label>
+                    <input type="number" id="cy" value="300" min="0" max="600">
+
+                    <span class="anim-only">
+                        <span>до</span>
+                        <label for="cy_finish" hidden>y до</label>
+                        <input type="number" id="cy_finish" value="550" min="0" max="600">
+                    </span>
+                </div>
+                <div id="anim-pick2" style="display: none;"> 
+                    <strong>Пути перемещения</strong><br>
+                    <select id="type_path" name="type_path" >
+                        <option value="0">Буквой "Г"</option>
+                        <option value="1">По кругу</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="scale" style="display: inline-block;">
+                <strong>Масштаб</strong><br>
+
+                <label for="sx">по x:</label>
+                <input type="number" id="sx" value="1" step="0.1">
+
+                <span class="anim-only">
+                    <span>до</span>
+                    <label for="sx_finish" hidden>по x до</label>
+                    <input type="number" id="sx_finish" value="1.5" step="0.1">
+                </span>
+                <br>
+
+                <label for="sy">по y:</label>
+                <input type="number" id="sy" value="1" step="0.1">
+
+                <span class="anim-only">
+                    <span>до</span>
+                    <label for="sy_finish" hidden>по y до</label>
+                    <input type="number" id="sy_finish" value="1.5" step="0.1">
+                </span>
+            </div>
+
+            <div id="rotation" style="display: inline-block; vertical-align: top;">
+                <strong>Поворот</strong><br>
+
+                <label for="angle">Угол:</label>
+                <input type="number" id="angle" value="0" step="1">
+
+                <span class="anim-only">
+                    <span>до</span>
+                    <label for="angle_finish" hidden></label>
+                    <input type="number" id="angle_finish" value="0">
+                </span>
+            </div>
+
+            <p>
+                <label>
+                    <input type="checkbox" id="useAnimation">
+                    Включить анимацию?
+                </label>
+                <select id="ease_type" name="ease_type" class="anim-only">
+                        <option value="linear">linear</option>
+                        <option value="elastic">elastic</option>
+                        <option value="bounce">bounce</option>
+                </select>
+            </p>
+
+            <p class="anim-only">
+                <label>
+                    <input type="checkbox" id="useAnimationWay" name="useAnimationWay">
+                    Перемещение вдоль пути?
+                </label>
+            </p>
+
+            <p>
+                <input type="button" id="drawBtn" value="Нарисовать">
+                <input type="button" id="animateBtn" value="Анимировать" class="anim-only">
+                <input type="button" id="clearBtn" value="Очистить">
+            </p>
+        </form>
+
+        <svg></svg>
+
+    </body>
+</html>
